@@ -6,18 +6,19 @@
 <meta name="robots" content="noindex,nofollow,noimageindex">
 <meta property="og:title" content="A casa da vó">
 <meta property="og:description" content="Um passeio em 3D pela casa da vó.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rokkitt:wght@500;700&family=Nunito+Sans:wght@400;700&family=Caveat:wght@600&display=swap">
 <style>
 :root{color-scheme:light;--azul:#84bedb;--vinho:#6d231d;--creme:#fbf1e3}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;overflow:hidden}
-body{margin:0;overflow:hidden;background:#a9d3e6;color:var(--vinho);font:16px/1.4 "Nunito Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+html{height:100%;overflow:hidden}
+body{margin:0;height:100%;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#a9d3e6;color:var(--vinho);font:16px/1.4 "Nunito Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#palco{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{position:absolute;left:0;top:0;display:block;touch-action:none}
 header{position:absolute;left:0;top:0;padding:12px 18px 11px;pointer-events:none;max-width:min(330px,84vw);background:var(--creme);border-radius:0 0 10px 0}
 h1{margin:0;font:700 clamp(32px,8vw,44px)/1 Rokkitt,Georgia,serif}
 header p{margin:4px 0 0;font-size:14px}
-.painel{position:absolute;left:0;right:0;bottom:0;background:var(--creme);padding:12px 0 14px}
+.painel{flex:none;background:var(--creme);padding:12px 0 14px}
 #fala{margin:0 18px 10px;min-height:2.8em}
 #fala b{font:700 21px/1.1 Rokkitt,Georgia,serif;display:block}
 .lista{display:flex;gap:8px;overflow-x:auto;padding:3px 18px;scrollbar-width:none}
@@ -41,8 +42,10 @@ button:focus-visible{outline:3px solid #2f7da3;outline-offset:1px}
 #acao{position:absolute;left:16px;bottom:76px;z-index:1;background:var(--vinho);color:var(--creme);white-space:nowrap}
 #guia{position:absolute;left:50%;transform:translateX(-50%);top:70px;width:max-content;max-width:86vw;background:var(--creme);border-radius:8px;padding:12px 16px;margin:0;text-align:center;pointer-events:none;z-index:1}
 .andando .so-giro{display:none}
-@media(min-width:800px){.painel{left:18px;right:auto;bottom:18px;width:430px;border-radius:10px}.lista{flex-wrap:wrap}}
-@media(max-height:560px){#fala,.nota{display:none}}
+@media(min-width:800px){.painel{position:absolute;left:18px;bottom:18px;width:430px;border-radius:10px}.lista{flex-wrap:wrap}}
+@media(max-width:799px){header{padding:7px 14px 8px}h1{font-size:25px}#dica,#fala,.painel .nota{display:none}.painel{padding:8px 0 10px}.lista{gap:7px;padding:2px 12px}.acoes{margin-top:7px}.painel button{font-size:14.5px;min-height:40px;padding:0 12px}#abrir{top:8px!important;right:8px;transform:scale(.86);transform-origin:top right}}
+@media(max-height:560px){#fala,.painel .nota{display:none}}
+@media(max-width:799px) and (max-height:430px){.painel{display:flex}.acoes{margin:0}.lista:first-of-type{flex:1}}
 #abrir{position:absolute;right:14px;top:12px;z-index:1;width:112px;height:104px;padding:0;background:none}
 #abrir img{position:absolute;width:82px;height:auto;padding:4px 4px 13px;background:#fff;border-radius:2px;box-shadow:0 2px 7px #3d120e66;transition:transform .25s}
 #abrir img:first-child{left:2px;top:9px;transform:rotate(-10deg)}#abrir img:nth-child(2){right:2px;top:3px;transform:rotate(6deg)}
@@ -50,10 +53,10 @@ button:focus-visible{outline:3px solid #2f7da3;outline-offset:1px}
 #abrir span{position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(-2deg);background:var(--vinho);color:var(--creme);font:600 25px/1 Caveat,cursive;padding:3px 14px 6px;border-radius:3px;white-space:nowrap;box-shadow:0 1px 4px #3d120e55}
 @media(max-width:480px){#abrir{top:106px}}
 @media(prefers-reduced-motion:reduce){#abrir img{transition:none}}
-#album{position:fixed;inset:0;z-index:2;overflow-y:auto;background:var(--creme);-webkit-user-select:text;user-select:text}
+#album{position:absolute;inset:0;z-index:2;overflow-x:hidden;overflow-y:auto;background:var(--creme);-webkit-user-select:text;user-select:text}
 #album[hidden],#lupa[hidden],[hidden]{display:none!important}
 .xadrez{padding:clamp(26px,6vw,54px) max(5vw,18px);background-color:var(--creme);background-image:linear-gradient(90deg,#8b3a4a80 50%,#0000 50%),linear-gradient(#8b3a4a80 50%,#0000 50%);background-size:44px 44px}
-.xadrez div{background:var(--creme);display:inline-block;padding:16px 24px 18px;border-radius:4px;max-width:520px}
+.xadrez div{background:var(--creme);display:inline-block;max-width:100%!important;padding:16px 24px 18px;border-radius:4px;width:520px}
 .xadrez h2{margin:0;font:700 clamp(34px,8vw,50px)/1 Rokkitt,Georgia,serif}.xadrez p{margin:8px 0 14px}
 .secao{padding:34px max(5vw,18px) 40px;max-width:1240px;margin:auto}
 .secao h3{margin:0;font:700 30px/1.05 Rokkitt,Georgia,serif}.secao>p{margin:6px 0 24px;max-width:60ch}
@@ -77,10 +80,13 @@ button:focus-visible{outline:3px solid #2f7da3;outline-offset:1px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
 <body>
+<div id="palco">
 <header><h1>A casa da vó</h1><p id="dica">Arraste para girar. Toque nas portas e portõezinhos para abrir.</p></header>
+<button id="abrir" aria-label="Abrir o álbum de fotos"><img src="fotos/m1.jpg" alt=""><img src="fotos/m2.jpg" alt=""><span>Álbum</span></button>
 <div id="direcional" aria-hidden="true"><i></i></div>
 <div id="hud"><button id="sair">Sair</button><button id="luz2">Luz: tarde</button><button id="inverter" aria-pressed="false">Inverter olhar</button></div>
 <button id="acao" hidden></button><p id="guia" hidden></p>
+</div>
 <section class="painel" aria-label="Passeio pela casa">
 <p id="fala" class="so-giro" aria-live="polite"></p>
 <div class="lista so-giro" id="lugares"></div>
@@ -92,11 +98,10 @@ button:focus-visible{outline:3px solid #2f7da3;outline-offset:1px}
 </div>
 <p class="nota so-giro">Casa refeita a partir de fotos, com medidas aproximadas. As plantas e o terreiro são ilustrativos.</p>
 </section>
-<button id="abrir" aria-label="Abrir o álbum de fotos"><img src="fotos/m1.jpg" alt=""><img src="fotos/m2.jpg" alt=""><span>Álbum</span></button>
 <section id="album" hidden aria-label="Álbum de fotos">
 <div class="xadrez"><div><h2>Álbum da vó</h2><p>As festas e os almoços na varanda, e as fotos do sítio.</p><button id="voltar">Voltar para a casa</button></div></div>
 <div class="secao"><h3>A família</h3><p>A mesa cheia, do jeito que era.</p><div class="fotos" id="fotos-familia"></div><div class="enviar" id="env-familia"></div></div>
-<div class="sitio"><div class="secao"><h3>A casa e o sítio</h3><p>Fotos da casa, do terreiro e dos arredores. Elas ajudam a completar o sítio em 3D: árvores, cercas, curral, estrada.</p><div class="fotos" id="fotos-sitio"></div><div class="enviar" id="env-sitio"></div></div></div>
+<div class="sitio"><div class="secao"><h3>A casa e o sítio</h3><p>Fotos da casa, do terreiro e dos arredores. Elas ajudam a completar o sítio em 3D: árvores, cercas, curral, estrada.</p><div class="fotos" id="fotos-sitio"></div><div class="enviar" id="env-sitio"></div><p style="margin:26px 0 0;font-size:14px">A casa em 3D foi refeita a partir de fotos, com medidas aproximadas. As plantas e o terreiro são ilustrativos.</p></div></div>
 </section>
 <div id="lupa" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><img id="grande" alt=""><p id="legenda"></p><nav><button id="ant">Anterior</button><button id="prox">Próxima</button><button id="apagar" hidden>Tirar do álbum</button><button id="fechar">Fechar</button></nav></div>
 <div id="carga"><strong>A casa da vó</strong><div><i id="barra"></i></div><span id="estado">Abrindo a porteira…</span></div>
@@ -172,7 +177,7 @@ const varios=(geo,m,lista,sombra=true)=>{const I=new THREE.InstancedMesh(geo,m,l
 const bola=new THREE.IcosahedronGeometry(1,2),bp=bola.attributes.position;for(let i=0;i<bp.count;i++){const f=1+.13*Math.sin(bp.getX(i)*7+bp.getY(i)*5)*Math.cos(bp.getZ(i)*6);bp.setXYZ(i,bp.getX(i)*f,bp.getY(i)*f,bp.getZ(i)*f)}bola.computeVertexNormals();
 const copa=[],caule=[],flor=[];
 const arvore=(X,Z,h,l,tons)=>{caule.push({p:[X,h*.3,Z],s:[l*.1,h*.6,l*.1],c:'#6b5240'});troncos.push([X,Z,l*.13]);for(let i=0;i<15;i++){const t=ac()*6.3,q=Math.sqrt(ac())*l*.72,s=l*(.32+ac()*.2);copa.push({p:[X+Math.cos(t)*q,h*.62+(1-q/l)*h*.3*ac()+s*.35,Z+Math.sin(t)*q],s:[s,s*.78,s],r:[0,ac()*6,0],c:tons[ac()*tons.length|0]})}};
-arvore(1.5,16.5,7,3.6,['#6f9a35','#7da63d','#628c30']);arvore(11.5,12,9.5,4.6,['#3f6b2c','#4a7831','#386227']);arvore(14,-9,7,3.4,['#40692e','#4f7a35']);arvore(-19,-17,8,4,['#47702f','#557f38']);arvore(-22,14,7,3.6,['#47702f','#5b873a']);arvore(22,-26,9,5,['#3f682c','#527c36']);arvore(-3,-30,8,4.6,['#47702f','#527c36']);arvore(26,6,7,4,['#47702f','#5b873a']);
+arvore(8.5,17,7,3.6,['#6f9a35','#7da63d','#628c30']);arvore(11.5,12,9.5,4.6,['#3f6b2c','#4a7831','#386227']);arvore(13,-27,7,3.4,['#40692e','#4f7a35']);arvore(-19,-17,8,4,['#47702f','#557f38']);arvore(-22,14,7,3.6,['#47702f','#5b873a']);arvore(22,-26,9,5,['#3f682c','#527c36']);arvore(-3,-30,8,4.6,['#47702f','#527c36']);arvore(26,6,7,4,['#47702f','#5b873a']);
 for(const[X,Z,s]of[[-6.4,1.7,.62],[-6.6,.4,.7],[-6.5,-1.2,.58],[-6.3,2.9,.5]]){troncos.push([X,Z,s]);for(let i=0;i<6;i++)copa.push({p:[X+(ac()-.5)*s,s*.75+(ac()-.5)*.4,Z+(ac()-.5)*s],s:[s*.68,s*.7,s*.68],r:[0,ac()*6,0],c:['#3e6b2d','#4a7a33'][i&1]});for(let i=0;i<24;i++){const t=ac()*6.3,k=ac()*1.1;flor.push({p:[X+Math.cos(t)*s*1.02*Math.cos(k*.8),s*.8+Math.sin(k)*s*.75,Z+Math.sin(t)*s*1.02*Math.cos(k*.8)],s:[.055,.055,.055],c:['#e2412f','#ef5a37'][i&1]})}}
 copa.push({p:[-7.2,1.25,-7.6],s:[1.15,1.15,1.15],c:'#2f5a2a'});caule.push({p:[-7.2,.2,-7.6],s:[.1,.5,.1],c:'#6b5240'});troncos.push([-7.2,-7.6,1.1]);
 // palmeira
@@ -205,7 +210,7 @@ $('portas').onclick=()=>{const ab=$('portas').getAttribute('aria-pressed')!=='tr
 const portasPasso=dt=>{let mexeu=false;for(const k in P){const p=P[k];let alvo=p.alvo;if(k==='porta'&&alvo&&P.tramela.v<.98)alvo=p.v;if(k==='tramela'&&!alvo&&P.porta.v>.02)alvo=p.v;if(p.v===alvo)continue;const d=alvo-p.v,ps=calmo?1:dt*(k==='tramela'?2.6:.9);p.v=Math.abs(d)<=ps?alvo:p.v+Math.sign(d)*ps;const e=p.v*p.v*(3-2*p.v);p.m.rotation[p.eixo]=e*p.max*Math.PI/180;mexeu=true}if(mexeu)pintar();return mexeu||Object.values(P).some(p=>p.v!==p.alvo)};
 $('telhado').onclick=e=>{const some=G.telhado.visible;G.telhado.visible=!some;e.target.setAttribute('aria-pressed',some);e.target.textContent=some?'Pôr telhado':'Tirar telhado';pintar()};
 // ---------- lugares
-const giro=new OrbitControls(cam,R.domElement);Object.assign(giro,{enableDamping:!calmo,dampingFactor:.08,minDistance:1.2,maxDistance:34,maxPolarAngle:1.53,zoomSpeed:.9});giro.addEventListener('change',()=>{suja=true});
+const giro=new OrbitControls(cam,R.domElement);Object.assign(giro,{enableDamping:!calmo,dampingFactor:.08,minDistance:1.2,maxDistance:48,maxPolarAngle:1.53,zoomSpeed:.9});giro.addEventListener('change',()=>{suja=true});
 const L=[
 ['Casa toda','A casa azul, vista da frente, com o banheirinho do lado.',[-11,5.6,17.5],[.3,1.3,2]],
 ['Varanda da frente','A varanda coberta, com a pia, o tanque e os dois portõezinhos.',[-1.5,2.1,13.6],[-.2,1.35,5.5]],
@@ -215,9 +220,11 @@ const L=[
 ['Fundo','O fundo da casa, com suas duas janelas.',[1.5,2.5,-19],[0,1.7,-7.5]],
 ['Banheirinho','O banheirinho de tábuas verdes, com a tramela na porta.',[3.4,1.9,12.4],[4.15,1.15,6.9]]];
 $('lugares').innerHTML=L.map((l,i)=>`<button id="lugar${i}" aria-pressed="false">${l[0]}</button>`).join('');
-let voo=null,andando=false,lw=0,lh=0,tamanho;
-const ir=(i,ja)=>{const l=L[i];document.querySelectorAll('#lugares button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('fala').innerHTML='<b></b><span></span>';$('fala').firstChild.textContent=l[0];$('fala').lastChild.textContent=l[1];
-const p=new V3(...l[2]),q=new V3(...l[3]);if(cam.aspect<.85&&![2].includes(i))p.sub(q).multiplyScalar(Math.min(1.9,.5+.62/cam.aspect)).add(q);if(ja||calmo){cam.position.copy(p);giro.target.copy(q);giro.update();suja=true}else voo={t:0,ini:performance.now(),p0:cam.position.clone(),q0:giro.target.clone(),p,q}};
+const CAIXA={0:[-4.2,0,-8.1,5.2,4.6,8.7],1:[-3.3,0,6,3.2,4.1,8.6],3:[-4.2,0,-7.5,-2.7,3.1,3],4:[2.8,0,-8,3.3,4.4,7.6],5:[-4.2,0,-8.2,3.1,4.6,-7.4],6:[3.4,0,5.7,5.3,2.6,8.6]};
+const enquadra=(i,p,q)=>{const c=CAIXA[i];if(!c)return;const d=p.clone().sub(q).normalize();q.set((c[0]+c[3])/2,(c[1]+c[4])/2,(c[2]+c[5])/2);const w=lw>=800?lw-448:lw,ty=Math.tan(cam.fov*Math.PI/360)*.9,tx=Math.tan(cam.fov*Math.PI/360)*w/lh*1.01,rt=new V3(0,1,0).cross(d).normalize(),up=d.clone().cross(rt),v=new V3();let k=0;for(let n=0;n<8;n++){v.set(c[n&1?3:0],c[n&2?4:1],c[n&4?5:2]).sub(q);const z=v.dot(d);k=Math.max(k,z+Math.abs(v.dot(rt))/tx,z+Math.abs(v.dot(up))/ty)}p.copy(d).multiplyScalar(k).add(q)};
+let lugar=0,voo=null,andando=false,lw=0,lh=0,tamanho;
+const ir=(i,ja)=>{const l=L[i];document.querySelectorAll('#lugares button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);if(k===i){const l=$('lugares');l.scrollTo({left:b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2,behavior:calmo||ja?'auto':'smooth'})}});$('fala').innerHTML='<b></b><span></span>';$('fala').firstChild.textContent=l[0];$('fala').lastChild.textContent=l[1];
+const p=new V3(...l[2]),q=new V3(...l[3]);lugar=i;enquadra(i,p,q);if(ja||calmo){cam.position.copy(p);giro.target.copy(q);giro.update();suja=true}else voo={t:0,ini:performance.now(),p0:cam.position.clone(),q0:giro.target.clone(),p,q}};
 $('lugares').onclick=e=>{const b=e.target.closest('button');if(b)ir(+b.id.slice(5))};
 R.domElement.addEventListener('pointerdown',()=>{voo=null});
 // ---------- caminhar
@@ -256,8 +263,8 @@ const PERTO=[['portao_frente',.18,7.76,'portãozinho'],['portao_lado',-2.74,4.16
 $('acao').onclick=()=>{const k=$('acao').dataset.k;mover(k,!P[k].alvo)};
 const acao=()=>{const q=PERTO.find(p=>{const a=p[1]-pe.x,c=p[2]-pe.z,d=Math.hypot(a,c);return d<1.15&&(-Math.sin(pe.vg)*a-Math.cos(pe.vg)*c)/d>.5}),b=$('acao');b.hidden=!q;if(q){b.dataset.k=q[0];const t=(P[q[0]].alvo?'Fechar ':'Abrir ')+q[3];if(b.textContent!==t)b.textContent=t}};
 // ---------- quadro
-tamanho=()=>{const w=innerWidth,pn=document.querySelector('.painel').offsetHeight,h=Math.max(160,innerHeight-(w<800?pn:0));if(!w||(w===lw&&h===lh))return;lw=w;lh=h;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();suja=true};
-addEventListener('resize',tamanho);const obsPainel=new ResizeObserver(tamanho);obsPainel.observe(document.querySelector('.painel'));tamanho();porLuz('tarde');ir(0,true);
+tamanho=()=>{const w=$('palco').clientWidth,h=$('palco').clientHeight;if(!w||!h||(w===lw&&h===lh))return;const girou=lw&&Math.abs(w-lw)>40;lw=w;lh=h;R.setSize(w,h);cam.aspect=w/h;const desl=w>=800&&!andando?224:0;if(desl)cam.setViewOffset(w,h,-desl,0,w,h);else cam.clearViewOffset();if(girou&&!andando&&!voo)ir(lugar,true);cam.updateProjectionMatrix();suja=true};
+addEventListener('resize',tamanho);const obsPainel=new ResizeObserver(tamanho);obsPainel.observe($('palco'));tamanho();porLuz('tarde');ir(0,true);
 let antes=performance.now();const passo=(agora,forca)=>{const dt=Math.min(.05,(agora-antes)/1000);antes=agora;let vivo=portasPasso(dt);
 if(voo){voo.t=Math.min(1,(agora-voo.ini)/1500);const e=voo.t*voo.t*(3-2*voo.t);cam.position.lerpVectors(voo.p0,voo.p,e);cam.position.y+=Math.sin(e*Math.PI)*Math.min(4,voo.p0.distanceTo(voo.p)*.22);giro.target.lerpVectors(voo.q0,voo.q,e);if(voo.t===1)voo=null;suja=true}
 if(andando){let f=-dir.y+(tecla.ArrowUp||tecla.KeyW||0)-(tecla.ArrowDown||tecla.KeyS||0),l=dir.x+(tecla.KeyD||0)-(tecla.KeyA||0);const forcaP=Math.min(1,Math.hypot(f,l)),corre=tecla.ShiftLeft||tecla.ShiftRight||Math.hypot(dir.x,dir.y)>.97;
@@ -272,7 +279,7 @@ if(suja||vivo||forca){suja=false;R.render(cena,cam)}};
 R.setAnimationLoop(passo);passo(performance.now(),true);$('carga').remove();
 window.casa={cam,pe,P,livre,ir,mover,giro,suja:()=>{suja=true}};
 }
-const tela=document.createElement('canvas');tela.id='tela';tela.setAttribute('aria-label','Casa em 3D');document.body.prepend(tela);
+const tela=document.createElement('canvas');tela.id='tela';tela.setAttribute('aria-label','Casa em 3D');$('palco').prepend(tela);
 comecar().catch(e=>{console.error(e);falha('Não consegui abrir a casa aqui. Recarregue a página ou tente em outro navegador.')});
 </script>
 </body>
